@@ -1,0 +1,43 @@
+/* Fix Mermaid gitGraph RTL alignment in Obsidian */
+
+.mermaid,
+.mermaid *,
+.block-language-mermaid,
+.block-language-mermaid *,
+.el-mermaid,
+.el-mermaid *,
+div[class*="mermaid"],
+div[class*="mermaid"] * {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}
+
+/* Target the SVG and its contents directly */
+.mermaid svg,
+.block-language-mermaid svg,
+.el-mermaid svg,
+div[class*="mermaid"] svg {
+  display: block !important;
+  margin: 0 !important;
+  direction: ltr !important;
+}
+
+/* Fix text elements inside Mermaid SVG */
+.mermaid svg text,
+.block-language-mermaid svg text,
+.el-mermaid svg text,
+div[class*="mermaid"] svg text {
+  direction: ltr !important;
+  unicode-bidi: bidi-override !important;
+  text-anchor: start !important;
+}
+
+/* Fix the container itself */
+.markdown-preview-view .block-language-mermaid,
+.markdown-source-view .block-language-mermaid,
+.cm-preview-code-block .block-language-mermaid {
+  direction: ltr !important;
+  text-align: left !important;
+  overflow-x: auto !important;
+}

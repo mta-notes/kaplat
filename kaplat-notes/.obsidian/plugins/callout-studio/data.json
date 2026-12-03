@@ -1,0 +1,301 @@
+{
+  "callouts": [
+    {
+      "bgColorDark": "#26344b",
+      "bgColorLight": "#dae8ff",
+      "bgGradient": {
+        "angleDeg": 135,
+        "textToColorDark": "#904dff",
+        "textToColorLight": "#8a44ff",
+        "toColorDark": "#34264b",
+        "toColorLight": "#e8daff"
+      },
+      "builtIn": false,
+      "colorDark": "#448aff",
+      "colorLight": "#3d7ce6",
+      "customized": true,
+      "defaultFolded": false,
+      "displayName": "333",
+      "foldable": false,
+      "icon": {
+        "type": "fa-solid",
+        "value": "archway"
+      },
+      "iconOffsetX": 0,
+      "iconOffsetY": 0,
+      "iconSize": 1,
+      "id": "333",
+      "paletteId": "cp-ms7upjf3-icecw9",
+      "source": "user",
+      "textColorDark": "#e0e0e0",
+      "textColorLight": "#1a1a1a"
+    }
+  ],
+  "iconSvgCache": [
+    {
+      "name": "archway",
+      "pack": "fa-solid",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M32 32C14.3 32 0 46.3 0 64S14.3 96 32 96l448 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 32zm0 384c-17.7 0-32 14.3-32 32s14.3 32 32 32l128 0 0-128c0-53 43-96 96-96s96 43 96 96l0 128 128 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l0-272-448 0 0 272z\"/></svg>",
+      "variant": ""
+    }
+  ],
+  "settings": {
+    "autocomplete": {
+      "enabled": true
+    },
+    "competitorImportBannerHandled": false,
+    "contextMenu": {
+      "enabled": true,
+      "items": {
+        "heading": [
+          {
+            "enabled": true,
+            "id": "cutSection"
+          },
+          {
+            "enabled": true,
+            "id": "copySection"
+          },
+          {
+            "enabled": true,
+            "id": "deleteSection"
+          },
+          {
+            "enabled": true,
+            "id": "edit"
+          },
+          {
+            "enabled": true,
+            "id": "openSettings"
+          }
+        ],
+        "inline": [
+          {
+            "enabled": true,
+            "id": "edit"
+          },
+          {
+            "enabled": true,
+            "id": "openSettings"
+          }
+        ],
+        "regular": [
+          {
+            "enabled": true,
+            "id": "copyMarkdown"
+          },
+          {
+            "enabled": true,
+            "id": "foldDefaults"
+          },
+          {
+            "enabled": true,
+            "id": "edit"
+          },
+          {
+            "enabled": true,
+            "id": "openSettings"
+          }
+        ]
+      }
+    },
+    "customCommands": [],
+    "customPalettes": [
+      {
+        "bgColorDark": "#26344b",
+        "bgColorLight": "#dae8ff",
+        "bgGradient": {
+          "angleDeg": 135,
+          "textToColorDark": "#904dff",
+          "textToColorLight": "#8a44ff",
+          "toColorDark": "#34264b",
+          "toColorLight": "#e8daff"
+        },
+        "bgIntensity": 0.2,
+        "colorDark": "#448aff",
+        "colorLight": "#3d7ce6",
+        "id": "cp-ms7upjf3-icecw9",
+        "name": "Blue 2",
+        "textColorDark": "#e0e0e0",
+        "textColorLight": "#1a1a1a"
+      }
+    ],
+    "disabledFixedCommands": [],
+    "fallbackCalloutId": "note",
+    "globalStyle": {
+      "alignContentWithTitle": false,
+      "borderRadius": 4,
+      "borderSides": {
+        "bottom": false,
+        "left": false,
+        "right": false,
+        "top": false
+      },
+      "borderWidth": 2.5,
+      "contentScale": 1,
+      "heading": {
+        "borderRadius": 4,
+        "borderSides": {
+          "bottom": false,
+          "left": false,
+          "right": false,
+          "top": false
+        },
+        "borderWidth": 1.5,
+        "marginTop": 0.5,
+        "paddingBottom": 0.25,
+        "paddingTop": 0.25
+      },
+      "inline": {
+        "borderRadius": 16,
+        "borderSides": {
+          "bottom": false,
+          "left": false,
+          "right": false,
+          "top": false
+        },
+        "borderWidth": 1.5,
+        "fontScale": 1
+      },
+      "titleScale": 1
+    },
+    "headingCallouts": {
+      "enabled": true,
+      "refCleanTitles": true,
+      "refShowIcon": true,
+      "showFoldArrow": true
+    },
+    "iconLibraries": {
+      "hidden": [],
+      "order": []
+    },
+    "iconSources": {
+      "lastCategory": {
+        "material": "Actions"
+      },
+      "lastEmojiSkinTone": 0,
+      "materialStyleDefault": "rounded",
+      "materialWeightDefault": 300
+    },
+    "inlineCallouts": {
+      "allowContent": true,
+      "enabled": true
+    },
+    "language": "auto",
+    "metadataColors": {
+      "enabled": true
+    },
+    "quickInsertSource": "all",
+    "suggestions": {
+      "callouts": true,
+      "metadata": true,
+      "metadataWords": [],
+      "themeCallouts": true,
+      "themeMetadata": true
+    },
+    "themeCalloutStyles": {
+      "enabled": true
+    },
+    "userImages": [],
+    "welcomeSeen": false
+  },
+  "version": 5,
+  "calloutStudioSync": {
+    "version": 2,
+    "stamps": {
+      "[\"version\"]": [
+        1,
+        "1b6525f7-192a-4141-a70b-9b9791783ef1"
+      ],
+      "[\"settings\",\"headingCallouts\",\"showFoldArrow\"]": [
+        1,
+        "1b6525f7-192a-4141-a70b-9b9791783ef1"
+      ],
+      "[\"settings\",\"inlineCallouts\",\"allowContent\"]": [
+        1,
+        "1b6525f7-192a-4141-a70b-9b9791783ef1"
+      ],
+      "[\"settings\",\"competitorImportBannerHandled\"]": [
+        1,
+        "1b6525f7-192a-4141-a70b-9b9791783ef1"
+      ],
+      "[\"settings\",\"customCommands\"]": [
+        1,
+        "1b6525f7-192a-4141-a70b-9b9791783ef1"
+      ],
+      "[\"settings\",\"disabledFixedCommands\"]": [
+        1,
+        "1b6525f7-192a-4141-a70b-9b9791783ef1"
+      ],
+      "[\"settings\",\"quickInsertSource\"]": [
+        1,
+        "1b6525f7-192a-4141-a70b-9b9791783ef1"
+      ],
+      "[\"settings\",\"globalStyle\",\"heading\",\"paddingStart\"]": [
+        1,
+        "1b6525f7-192a-4141-a70b-9b9791783ef1"
+      ],
+      "[\"settings\",\"firstRunCompleted\"]": [
+        1,
+        "1b6525f7-192a-4141-a70b-9b9791783ef1"
+      ],
+      "[\"settings\",\"iconLibraries\"]": [
+        2,
+        "6e6f5c30-d2f1-4a54-8033-f180d5dee5d7"
+      ],
+      "[\"settings\",\"iconLibraries\",\"order\"]": [
+        2,
+        "6e6f5c30-d2f1-4a54-8033-f180d5dee5d7"
+      ],
+      "[\"settings\",\"iconLibraries\",\"hidden\"]": [
+        2,
+        "6e6f5c30-d2f1-4a54-8033-f180d5dee5d7"
+      ],
+      "[\"settings\",\"contextMenu\",\"items\",\"heading\"]": [
+        4,
+        "54d6da22-75f0-498b-98e9-2edb2bf11dbc"
+      ],
+      "[\"settings\",\"suggestions\"]": [
+        3,
+        "54d6da22-75f0-498b-98e9-2edb2bf11dbc"
+      ],
+      "[\"settings\",\"suggestions\",\"callouts\"]": [
+        3,
+        "54d6da22-75f0-498b-98e9-2edb2bf11dbc"
+      ],
+      "[\"settings\",\"suggestions\",\"themeCallouts\"]": [
+        3,
+        "54d6da22-75f0-498b-98e9-2edb2bf11dbc"
+      ],
+      "[\"settings\",\"suggestions\",\"metadata\"]": [
+        3,
+        "54d6da22-75f0-498b-98e9-2edb2bf11dbc"
+      ],
+      "[\"settings\",\"suggestions\",\"themeMetadata\"]": [
+        3,
+        "54d6da22-75f0-498b-98e9-2edb2bf11dbc"
+      ],
+      "[\"settings\",\"suggestions\",\"metadataWords\"]": [
+        3,
+        "54d6da22-75f0-498b-98e9-2edb2bf11dbc"
+      ],
+      "[\"settings\",\"metadataColors\"]": [
+        3,
+        "54d6da22-75f0-498b-98e9-2edb2bf11dbc"
+      ],
+      "[\"settings\",\"metadataColors\",\"enabled\"]": [
+        3,
+        "54d6da22-75f0-498b-98e9-2edb2bf11dbc"
+      ],
+      "[\"settings\",\"themeCalloutStyles\"]": [
+        3,
+        "54d6da22-75f0-498b-98e9-2edb2bf11dbc"
+      ],
+      "[\"settings\",\"themeCalloutStyles\",\"enabled\"]": [
+        3,
+        "54d6da22-75f0-498b-98e9-2edb2bf11dbc"
+      ]
+    },
+    "fingerprint": "8e2c89319b377d99"
+  }
+}

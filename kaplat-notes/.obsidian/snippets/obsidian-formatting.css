@@ -1,0 +1,446 @@
+/* =================================================================
+   Obsidian Formatting Snippet
+   ================================================================= */
+
+/* -----------------------------------------------------------------
+   1. RTL — base direction for all content
+   ----------------------------------------------------------------- */
+
+.markdown-source-view.mod-cm6 .cm-content,
+.markdown-reading-view .markdown-rendered,
+.markdown-preview-view .markdown-rendered,
+p, li, h1, h2, h3, h4, h5, h6 {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* Normal lines in live preview stay RTL even when they contain inline code */
+.markdown-source-view.mod-cm6
+  .cm-line:not(.HyperMD-codeblock):not(.HyperMD-codeblock-begin):not(.HyperMD-codeblock-end) {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* -----------------------------------------------------------------
+   2. Code — force LTR for blocks and inline snippets
+   ----------------------------------------------------------------- */
+
+/* Block code — reading view + PDF */
+.markdown-rendered pre,
+pre {
+  direction: ltr !important;
+  text-align: left !important;
+  display: block !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  unicode-bidi: isolate;
+}
+
+.markdown-rendered pre code,
+pre code {
+  direction: ltr !important;
+  text-align: left !important;
+  display: block !important;
+  width: 100% !important;
+  padding: 0 !important;
+  unicode-bidi: isolate;
+}
+
+/* Block code — live preview */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-begin,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-end,
+.markdown-source-view.mod-cm6 .cm-formatting-code-block {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}
+
+/* Inline code `like this` */
+.markdown-source-view.mod-cm6 .cm-inline-code,
+.markdown-rendered :not(pre) > code,
+:not(pre) > code {
+  direction: ltr !important;
+  text-align: left !important;
+  display: inline-block !important;
+  width: auto !important;
+  unicode-bidi: isolate;
+  padding: 0 4px !important;
+}
+
+/* -----------------------------------------------------------------
+   3. Math / KaTeX — always LTR, scrollable on screen, balanced margins
+   ----------------------------------------------------------------- */
+
+.math, .katex, .katex-display {
+  direction: ltr !important;
+}
+
+.math.math-block,
+.katex-display,
+mjx-container[display="true"] {
+  margin-top: 0 !important;
+  margin-bottom: 1.4em !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* -----------------------------------------------------------------
+   4. Typography — headings, paragraphs, lists, emphasis
+   ----------------------------------------------------------------- */
+
+/* H1 — full-page centered title (screen) */
+h1 {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 85vh;
+  text-align: center !important;
+  font-size: 3em !important;
+  font-weight: bold !important;
+}
+
+/* H2 — large, center-aligned. Resized and margins adjusted */
+h2 {
+  font-size: 1.5em !important;
+  text-align: center !important;
+  margin-top: 1em !important;
+  margin-bottom: 0.5em !important;
+}
+
+/* H3 — normal flow on screen */
+h3 {
+  font-size: 1.3em !important;
+  text-align: right !important;
+}
+
+/* Space between paragraphs */
+.markdown-reading-view p,
+.markdown-preview-view p {
+  margin-bottom: 1.4em;
+}
+
+.markdown-source-view.mod-cm6 .cm-line {
+  padding-bottom: 6px;
+}
+
+/* Space between items in numbered lists */
+ol li + li {
+  margin-top: 0.6em;
+}
+
+/* Bold uses medium weight instead of heavy */
+strong {
+  font-weight: 500;
+}
+
+/* -----------------------------------------------------------------
+   5. Images and SVG — full width, centered
+   ----------------------------------------------------------------- */
+
+.markdown-reading-view img[src$=".svg"],
+.markdown-preview-view img[src$=".svg"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* -----------------------------------------------------------------
+   6. Title slide — centered cover page component
+   ----------------------------------------------------------------- */
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+.title-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 85vh;
+}
+
+.title-slide .subtitle {
+  font-size: 2.5em;
+  font-weight: normal;
+  color: var(--text-muted);
+  margin: 0;
+  text-align: center !important;
+  width: 100% !important;
+}
+
+.title-slide .title {
+  font-size: 4.5em;
+  font-weight: bold;
+  color: var(--text-normal);
+  margin: 0.2em 0 0 0;
+  text-align: center !important;
+  width: 100% !important;
+}
+
+/* Override the global RTL rule for all <p> tags inside a title-slide */
+.title-slide p {
+  text-align: center !important;
+  width: 100% !important;
+  direction: rtl !important;
+}
+
+/* =================================================================
+   Print / PDF export
+   ================================================================= */
+
+@media print {
+
+  /* Page margins — 1 inch on all sides (like Word default) */
+  @page {
+    margin: 2cm;
+  }
+
+  /* H1 — occupies a full page, centered vertically and horizontally */
+  h1 {
+    page-break-before: always !important;
+    break-before: page !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    min-height: calc(100vh - 5.08cm); /* full page minus margins */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    font-size: 3em !important;
+    font-weight: bold !important;
+  }
+
+  /* H2 — starts a new page, margins reduced */
+  h2 {
+    text-align: center !important;
+    page-break-before: always !important;
+    break-before: page !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    margin-top: 1cm !important;
+    margin-bottom: 0.5cm !important;
+  }
+
+  /* H2 stays with the content that immediately follows it */
+  h2 + * {
+    break-before: avoid !important;
+    page-break-before: avoid !important;
+  }
+
+  /* Stick the first paragraph after h2 to the next paragraph */
+  h2 + p {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  /* H3, H4, H5, H6 — starts a new page by default */
+  h3, h4, h5, h6 {
+    page-break-before: always !important;
+    break-before: page !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* -----------------------------------------------------------------
+     Page Break Fixes for H3 following H2 (Handling Obsidian Divs)
+     ----------------------------------------------------------------- */
+
+  /* 1. Direct siblings (no div wrapper) */
+  h2 + h3 {
+    page-break-before: avoid !important;
+    break-before: avoid !important;
+  }
+
+  /* 2. Wrapped in divs (Standard Obsidian behavior) */
+  div:has(> h2) + div:has(> h3),
+  div:has(> h2) + div:has(> h3) > h3 {
+    page-break-before: avoid !important;
+    break-before: avoid !important;
+  }
+
+  /* 3. Wrapped in divs with an empty line (empty paragraph) between them */
+  div:has(> h2) + div:has(> p:empty) + div:has(> h3),
+  div:has(> h2) + div:has(> p:empty) + div:has(> h3) > h3 {
+    page-break-before: avoid !important;
+    break-before: avoid !important;
+  }
+
+  /* Fixes for H4-H6 following their parents */
+  h3 + h4, h4 + h5, h5 + h6 {
+    page-break-before: avoid !important;
+    break-before: avoid !important;
+  }
+
+  div:has(> h3) + div:has(> h4) > h4,
+  div:has(> h4) + div:has(> h5) > h5,
+  div:has(> h5) + div:has(> h6) > h6 {
+    page-break-before: avoid !important;
+    break-before: avoid !important;
+  }
+
+  div:has(> h3) + div:has(> p:empty) + div:has(> h4) > h4,
+  div:has(> h4) + div:has(> p:empty) + div:has(> h5) > h5,
+  div:has(> h5) + div:has(> p:empty) + div:has(> h6) > h6 {
+    page-break-before: avoid !important;
+    break-before: avoid !important;
+  }
+
+  /* ----------------------------------------------------------------- */
+
+  /* Code blocks — never split across pages */
+  pre,
+  .markdown-rendered pre {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Callout blocks — never split across pages */
+  .callout,
+  .callout-content {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Paragraphs and list items — prevent single stray lines (orphans/widows) */
+  p, li {
+    orphans: 3 !important;
+    widows: 3 !important;
+  }
+
+  /* SVG — full width */
+  img[src$=".svg"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* KaTeX block math — stretch to full text width */
+  .math.math-block,
+  .katex-display {
+    direction: ltr !important;
+    margin-left: -2.54cm !important;
+    margin-right: 0 !important;
+    width: calc(100% + 2.54cm) !important;
+    max-width: calc(100% + 2.54cm) !important;
+    overflow-x: visible !important;
+    text-align: center !important;
+    box-sizing: border-box;
+    break-inside: avoid !important;
+    padding: 0 !important;
+  }
+
+  /* Remove empty paragraphs in print (created by blank lines in MD) */
+  p:empty {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 0 !important;
+    line-height: 0 !important;
+  }
+
+  /* Remove margin from paragraph right before math block */
+  p:has(+ .math.math-block),
+  p:has(+ mjx-container[display="true"]) {
+    margin-bottom: 0 !important;
+  }
+
+  /* Remove margin from wrapper paragraph / math block itself */
+  p:has(> .katex-display),
+  p:has(> mjx-container[display="true"]),
+  p.math.math-block,
+  .math.math-block,
+  .katex-display,
+  mjx-container[display="true"] {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  /* Manual page break: <div class="page-break"></div> */
+  .page-break {
+    break-before: page !important;
+    page-break-before: always !important;
+    height: 0;
+    display: block;
+  }
+}
+
+
+@media print {
+  /* כל התמונות — ממורכזות ואינן נמתחות לכל רוחב הדף */
+  .markdown-rendered img,
+  .markdown-preview-view img {
+    display: block !important;
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Mermaid — ממורכז אופקית */
+  .markdown-rendered .mermaid,
+  .markdown-preview-view .mermaid {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: center !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .markdown-rendered .mermaid svg,
+  .markdown-preview-view .mermaid svg {
+    display: block !important;
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 auto !important;
+  }
+}
+
+@media print {
+  /* Mermaid: מיכל ברוחב הדף, התרשים עצמו בגודל רגיל */
+  .mermaid {
+    width: 100% !important;
+    text-align: center !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .mermaid svg {
+    display: inline-block !important;
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 auto !important;
+  }
+
+  /* תמונות SVG רגילות */
+  img[src$=".svg"] {
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}

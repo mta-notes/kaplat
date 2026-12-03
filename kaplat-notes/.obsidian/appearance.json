@@ -1,0 +1,11 @@
+{
+  "enabledCssSnippets": [
+    "fix-mermaid-rtl",
+    "obsidian-formatting",
+    "custom-admonitions.a10feb"
+  ],
+  "nativeMenus": false,
+  "textFontFamily": "Ploni ML v2 AAA",
+  "interfaceFontFamily": "",
+  "showRibbon": true
+}
