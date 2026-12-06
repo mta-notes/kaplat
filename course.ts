@@ -14,12 +14,7 @@ const site = await createSite({
   color: "#15803d",
 
   hero: {
-    eyebrow: "סיכומי הקורס, סמסטר ב' 2026",
-    title: 'כפל"ת,',
-    titleAccent: "מהקוד ועד הפרודקשן.",
     lead: "ארכיטקטורת לקוח־שרת, טסטים, לוגים, DevOps ובינה מלאכותית. כל החומר של הקורס, מסודר לפי נושאים, עם קישורים בין הנושאים.",
-    primary: { text: "להתחיל לקרוא" },
-    secondary: { text: "הקוד ב-GitHub", href: `https://github.com/${repository}`, icon: "github" },
   },
 })
 
